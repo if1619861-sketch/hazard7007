@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>HAZARD 7007 · K-13</title>
+<style>
+*{box-sizing:border-box}
+:root{--red:#ff2948;--white:#f5f5f7;--gray:#92939b}
+html,body{margin:0;min-height:100%;background:#08080c;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{background:radial-gradient(ellipse at 50% 44%,#1b0b11 0,#10090e 48%,#08080c 100%)}
+.page{width:min(900px,100%);margin:0 auto;padding:clamp(20px,4.2vw,38px) 0 34px}
+.top{height:clamp(80px,15.2vw,138px);padding:0 1.4%;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.brand{font-size:clamp(25px,6.1vw,54px);line-height:1.15;font-weight:800;font-style:italic;letter-spacing:-.045em;white-space:nowrap;margin-top:8px}
+.brand em,.panel-title em{font-style:italic;color:var(--red)}
+.status{border:2px solid #393940;border-radius:60px;padding:clamp(12px,2.4vw,20px) clamp(15px,3.8vw,32px);color:#c6c6cb;font-size:clamp(12px,2.9vw,28px);white-space:nowrap;margin-top:0;display:flex;align-items:center}
+.status i{display:inline-block;width:clamp(10px,2.4vw,21px);height:clamp(10px,2.4vw,21px);border-radius:50%;background:#2de17c;margin-right:clamp(8px,2vw,18px);box-shadow:0 0 13px #2de17c66}
+.panel{width:94.6%;margin:0 auto;min-height:1420px;position:relative;overflow:hidden;border:2px solid #414149;border-radius:clamp(34px,5.8vw,53px) clamp(34px,5.8vw,53px) 0 0;padding:clamp(28px,5.2vw,49px) 5.3% 30px;background:repeating-linear-gradient(130deg,#17181e 0,#17181e 11px,#111217 11px,#111217 22px);box-shadow:0 0 45px #0009,inset 0 1px #ffffff12}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel-title{font-size:clamp(29px,6.8vw,68px);font-weight:800;font-style:italic;letter-spacing:-.045em;white-space:nowrap}
+.k13{font-size:clamp(30px,6.8vw,67px);font-weight:800;color:var(--red);white-space:nowrap}
+.subtitle{margin-top:clamp(16px,3vw,27px);color:#b9bac1;font-size:clamp(13px,3vw,28px);letter-spacing:.31em;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3.8%;row-gap:clamp(20px,3.3vw,31px);margin-top:clamp(32px,5.3vw,49px)}
+.tile{aspect-ratio:.81;min-width:0;border:2px solid #41424b;border-radius:clamp(22px,3.8vw,35px);background:linear-gradient(145deg,#1b1c22,#111216 75%);box-shadow:0 10px 24px #0008,inset 0 1px #ffffff0b;color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 4px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.tile:active{transform:scale(.975)}
+.tile.active{border-color:#ff405a;background:linear-gradient(145deg,#292027,#171419);box-shadow:0 0 0 2px #ff294833,0 0 25px #ff294822}
+.glyph{height:clamp(48px,8.5vw,77px);display:grid;place-items:center;font-size:clamp(35px,6.3vw,58px);line-height:1;color:#f5f5f7}
+.tile:nth-child(3) .glyph{color:#777981}
+.tile b{font-size:clamp(14px,3.1vw,29px);letter-spacing:.12em;margin-top:clamp(4px,1vw,9px);white-space:nowrap}
+.tile small{font-size:clamp(10px,2.25vw,21px);color:#92939b;margin-top:clamp(12px,2.1vw,19px);line-height:1.32}
+.center-label{text-align:center;color:var(--red);font-size:clamp(34px,6.2vw,62px);font-weight:800;margin:clamp(44px,6.4vw,59px) 0 clamp(20px,3.2vw,29px)}
+.hazard-wrap{display:flex;justify-content:center;width:100%}
+.hazard{position:relative;isolation:isolate;width:clamp(245px,42vw,380px);aspect-ratio:1;flex:none;border-radius:50%;border:clamp(8px,1.4vw,13px) solid #292a30;background:radial-gradient(circle at 50% 48%,#260b12 0,#100b10 57%,#050609 72%);box-shadow:0 0 0 8px #08090d,0 0 0 10px #33343b,0 0 38px #ff17352b,inset 0 0 35px #ff17351a;display:grid;place-items:center;cursor:pointer;padding:0;transition:.18s}
+.hazard:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-50%);width:74%;height:74%;border-radius:50%;border:4px solid #852036;box-shadow:0 0 20px #ff234033,inset 0 0 20px #ff234022}
+.hazard span{position:relative;color:var(--red);font-size:clamp(72px,13vw,130px);font-weight:300;line-height:1;text-shadow:0 0 18px #ff294899}
+.hazard.active{box-shadow:0 0 0 8px #08090d,0 0 0 10px #ff2948,0 0 48px #ff173566,inset 0 0 55px #ff173533}
+.footer{color:#777982;text-align:center;font-size:11px;line-height:1.5;margin:24px auto 0;width:90%}
+@media(min-width:700px){.panel{min-height:1420px}}
+@media(max-width:520px){
+ .page{padding-top:18px}
+ .top{height:clamp(76px,16vw,90px);padding:0 1.2%}
+ .status{padding:10px 12px}
+ .panel{min-height:calc(100vw * 1.72);padding:25px 5.1% 25px}
+ .grid{column-gap:3.8%;row-gap:clamp(13px,3vw,18px);margin-top:32px}
+ .tile{border-radius:clamp(17px,3vw,22px)}
+ .glyph{height:clamp(42px,8.5vw,52px)}
+ .tile small{margin-top:10px}
+ .center-label{margin:38px 0 18px}
+ .hazard{width:42vw;min-width:175px}
+}
+@media(max-width:360px){.brand{font-size:23px}.status{font-size:10px;padding:9px 8px}.status i{margin-right:5px}.panel-title{font-size:27px}.k13{font-size:28px}.tile b{font-size:12px}.tile small{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+ <div class="brand">HAZARD <em>7007</em></div>
+ <div class="status" id="status"><i></i><span>ГОТОВ К РАБОТЕ</span></div>
+</header>
+<main class="panel">
+ <div class="panel-head"><div class="panel-title">HAZARD <em>7007</em></div><div class="k13">K-13</div></div>
+ <div class="subtitle">З В У К О В А Я&nbsp; П А Н Е Л Ь</div>
+ <section class="grid">
+  <button class="tile" data-sound="short"><span class="glyph">◉</span><b>SHORT</b><small>КОРОТКИЙ ТОН</small></button>
+  <button class="tile" data-sound="tone"><span class="glyph">♫</span><b>TONE</b><small>МЯГКИЙ<br>СИГНАЛ</small></button>
+  <button class="tile" data-sound="pulsar"><span class="glyph">〰</span><b>PULSAR</b><small>ИМПУЛЬС</small></button>
+  <button class="tile" data-sound="chime"><span class="glyph">♬</span><b>CHIME</b><small>МЕЛОДИЯ</small></button>
+  <button class="tile" data-sound="manual"><span class="glyph">●</span><b>MANUAL</b><small>РУЧНОЙ ТОН</small></button>
+  <button class="tile" data-sound="mode"><span class="glyph">⚙</span><b>MODE</b><small>СМЕНА РЕЖИМА</small></button>
+ </section>
+ <div class="center-label">K-13</div>
+ <div class="hazard-wrap"><button class="hazard" id="hazard" aria-label="Кнопка K-13"><span>△</span></button></div>
+</main>
+<p class="footer">Демо-звуки синтезируются браузером. Это не настоящая запись и не копия официального экстренного спецсигнала.</p>
+</div>
+<script>
+let ctx=null,master=null,active=false,mode=0;
+const $=s=>document.querySelector(s);
+function setup(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.2;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume()}
+function tone(freq,duration=.16,delay=0,wave='sine',end=null){setup();const o=ctx.createOscillator(),g=ctx.createGain();o.type=wave;o.frequency.setValueAtTime(freq,ctx.currentTime+delay);if(end)o.frequency.exponentialRampToValueAtTime(end,ctx.currentTime+delay+duration);g.gain.setValueAtTime(.0001,ctx.currentTime+delay);g.gain.linearRampToValueAtTime(.15,ctx.currentTime+delay+.018);g.gain.setTargetAtTime(.0001,ctx.currentTime+delay+duration-.025,.025);o.connect(g);g.connect(master);o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+duration+.06)}
+function setStatus(on){$('#status span').textContent=on?'ГОТОВ К РАБОТЕ':'РЕЖИМ ОЖИДАНИЯ';$('#status i').style.background=on?'#2de17c':'#777'}
+function play(kind){if(kind==='short')tone(520,.13);if(kind==='tone'){tone(440,.2);tone(554,.2,.24)}if(kind==='pulsar'){tone(330,.12);tone(330,.12,.2);tone(330,.12,.4)}if(kind==='chime'){tone(660,.15);tone(784,.18,.18);tone(988,.28,.38)}if(kind==='manual')tone(490,.22,0,'triangle');if(kind==='mode'){mode=(mode+1)%3;tone([420,520,620][mode],.18)}}
+document.querySelectorAll('.tile').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tile').forEach(x=>x.classList.remove('active'));btn.classList.add('active');setStatus(true);play(btn.dataset.sound)}));
+$('#hazard').addEventListener('click',()=>{active=!active;$('#hazard').classList.toggle('active',active);setStatus(active);if(active){tone(400,.16);tone(600,.16,.22)}else tone(300,.12)});
+</script>
+</body></html>
