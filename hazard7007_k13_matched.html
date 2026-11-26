@@ -1,23 +1,21 @@
-<audio id="hazardSound" loop>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Hazard 7007 Signal</title>
+</head>
+<body>
+  <audio id="hazardSound" loop>
+    <!-- Подставьте сюда прямую ссылку на нужный .mp3 / .wav файл -->
+    <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+  </audio>
 
-  <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
+  <button onclick="const sound = document.getElementById('hazardSound'); sound.play();">
+    ▶ ВКЛЮЧИТЬ ЗВУК
+  </button>
 
-</audio>
-
-<button onclick="
-
-const sound = document.getElementById('hazardSound');
-
-sound.play();
-
-">▶ ВКЛЮЧИТЬ ЗВУК</button>
-
-<button onclick="
-
-const sound = document.getElementById('hazardSound');
-
-sound.pause();
-
-sound.currentTime = 0;
-
-">■ ВЫКЛЮЧИТЬ</button>
+  <button onclick="const sound = document.getElementById('hazardSound'); sound.pause(); sound.currentTime = 0;">
+    ■ ВЫКЛЮЧИТЬ ЗВУК
+  </button>
+</body>
+</html>
